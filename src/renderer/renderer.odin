@@ -390,7 +390,6 @@ draw_glyf :: proc(
 	points: []Point,
 	indices: []u32,
 	//contour_end_points: []u32,
-	radius: f32,
 	colour: Colour_RGBA = RED,
 ) {
 	use_shader_program(state.shaders[.Glyf])
