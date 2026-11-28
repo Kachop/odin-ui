@@ -1,0 +1,30 @@
+Verification: headless EGL + Mesa 25.0.7-2, OpenGL 4.5 core, llvmpipe.
+Exact GLSL #version 330 vertex/fragment shader: compile/link PASS.
+Test framebuffer: 256 x 256, single sample, 8-bit stencil.
+Odin mesh logic and GL calls reproduced in a Python/ctypes test harness.
+Coverage compared to numerical winding using 512 steps per quadratic.
+
+Case                     Nonzero pixels   Reference differences
+Synthetic O                       21336          0
+Concave polygon                   19000          0
+All off-curve contour             23707          0
+Same-direction nested contours    33324          0
+Off-curve-start contours          21336          0
+Disconnected contours             20000          0
+DejaVu Sans A                     13368         78*
+DejaVu Sans B                     16768          0
+DejaVu Sans O                     14433          0
+DejaVu Sans e                     18228          0
+DejaVu Sans g                     13094          0
+DejaVu Sans @                     15192          0
+DejaVu Sans e-acute               10066          0
+
+All cases: cover exactly matched the nonzero stencil mask; stencil reset
+left no nonzero samples. Synthetic tests returned GL_NO_ERROR.
+* For A, the differences were on a horizontal hole boundary whose y
+  coordinate (-27.49832552) was only 0.00167448 pixel from the sample
+  centre (-27.5), consistent with rasterizer subpixel rounding.
+
+Not verified: compiling the Odin source, GLFW window setup, hardware
+GPU drivers, multisample anti-aliasing or integration with the user's
+existing renderer. Odin bindings checked against official documentation.
